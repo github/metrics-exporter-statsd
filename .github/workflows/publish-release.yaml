@@ -20,6 +20,7 @@ jobs:
     permissions:
       contents: write
       id-token: write
+      pull-requests: read
     concurrency:
       group: release-plz-release-${{ github.ref }}
       cancel-in-progress: false
