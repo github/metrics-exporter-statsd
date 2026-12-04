@@ -12,6 +12,6 @@ keywords = ["metrics", "statsd"]
 categories = ["development-tools"]
 
 [dependencies]
-metrics = "0.24"
+metrics = "0.25"
 cadence = "1.8"
 thiserror = "2.0"
