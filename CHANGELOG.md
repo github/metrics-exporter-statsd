@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- Upgrade `metrics` to 0.25 (from 0.24) ([#118](https://github.com/github/metrics-exporter-statsd/pull/118)).
+
 ## [0.9.0](https://github.com/github/metrics-exporter-statsd/compare/4b0e2947a5d5...0.9.0) - 2024-10-21
 
 ### Changed
