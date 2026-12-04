@@ -1,0 +1,5 @@
+[workspace]
+release_always = false
+# Tags in this repository are unprefixed (for example 0.9.0), unlike release-plz's default of v0.9.0.
+git_tag_name = "{{ version }}"
+git_release_name = "{{ version }}"

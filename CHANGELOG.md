@@ -1,52 +1,96 @@
-## [v0.9.0](https://github.com/github/metrics-exporter-statsd/tree/0.9.0) - 2024-10-21
+# Changelog
 
-Version bumps for the following dependencies
+All notable changes to this project will be documented in this file.
 
-- [cadence 1.5.0](https://github.com/github/metrics-exporter-statsd/pull/67)
-- [thiserror 1.0.64](https://github.com/github/metrics-exporter-statsd/pull/66)
-- [metrics-rs 0.24.0](https://github.com/github/metrics-exporter-statsd/pull/70)
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [v0.8.0](https://github.com/github/metrics-exporter-statsd/tree/0.7.0) - 2024-05-30
+## [Unreleased]
 
-* metrics-rs [0.23]((https://github.com/github/metrics-exporter-statsd/pull/60)). This is a breaking change requiring MSRVV bump to 1.70.0 (from 1.65.0). Thanks @ijc for the PR.
-* cadence   [1.4.0](https://github.com/github/metrics-exporter-statsd/pull/58)
-* thiserror [1.0.59](https://github.com/github/metrics-exporter-statsd/pull/25)
-  
-## [v0.7.0](https://github.com/github/metrics-exporter-statsd/tree/0.7.0) - 2024-01-12
+## [0.9.0](https://github.com/github/metrics-exporter-statsd/compare/4b0e2947a5d5...0.9.0) - 2024-10-21
 
-* Upgrade metrics-rs to 0.22. This is a major breaking change in `metrics`.
-* Add [custom sinks](https://github.com/github/metrics-exporter-statsd/pull/23).
-* [Don't panic](https://github.com/github/metrics-exporter-statsd/pull/46) when
-  the application uses a `metrics` operation that is not supported by `statsd`.
+### Changed
 
-## [v0.6.0](https://github.com/github/metrics-exporter-statsd/tree/0.6.0) - 2023-04-25
+- Upgrade `metrics` to 0.24 (from 0.23) ([#70](https://github.com/github/metrics-exporter-statsd/pull/70)).
+- Upgrade `cadence` to 1.5 (from 1.4) ([#67](https://github.com/github/metrics-exporter-statsd/pull/67)).
+- Update the crates.io `categories` to `development-tools` (previously `observability` and `operations`) ([#72](https://github.com/github/metrics-exporter-statsd/pull/72)).
 
-This release mostly contains version upgrades for the following crates:
+### Other
 
-*  metrics-rs [0.21.1](https://github.com/github/metrics-exporter-statsd/pull/29)
-*  cadence    [0.29.1](https://github.com/github/metrics-exporter-statsd/pull/28)
-*  thiserror  [1.0.40](https://github.com/github/metrics-exporter-statsd/pull/25)
+- Update `Cargo.lock` to `thiserror` 1.0.64 (from 1.0.59), which does not affect the published crate ([#65](https://github.com/github/metrics-exporter-statsd/pull/65), [#66](https://github.com/github/metrics-exporter-statsd/pull/66)).
 
-## [v0.5.0](https://github.com/github/metrics-exporter-statsd/tree/0.5.0) - 2023-04-25
+## [0.8.0](https://github.com/github/metrics-exporter-statsd/compare/0.7.0...4b0e2947a5d5) - 2024-05-30
 
-* Upgrade metrics-rs dependency to 0.21
+### Changed
 
-## [v0.4.0](https://github.com/github/metrics-exporter-statsd/tree/0.4.0) - 2022-07-27
+- **Breaking:** Upgrade `metrics` to 0.23 (from 0.22), requiring Rust 1.70.0 (up from 1.65.0); thanks to @ijc ([#60](https://github.com/github/metrics-exporter-statsd/pull/60)).
+- Upgrade `cadence` to 1.4, raising the minimum required version from 1.0 ([#56](https://github.com/github/metrics-exporter-statsd/pull/56), [#58](https://github.com/github/metrics-exporter-statsd/pull/58)).
+- Send counter increments to `cadence` as `u64` instead of casting them to `i64`, now that `cadence` 1.3 supports `u64` counters, so values above `i64::MAX` are no longer wrapped to negative numbers; thanks to @James-Bartman for proposing this change ([#55](https://github.com/github/metrics-exporter-statsd/pull/55), [#56](https://github.com/github/metrics-exporter-statsd/pull/56)).
 
-* Upgrade metrics-rs dependency to 0.20
-* Update describe_* methods to use SharedString to comply with new version requirements.
+### Other
 
-## [v0.3.0](https://github.com/github/metrics-exporter-statsd/tree/0.3.0) - 2022-06-03
+- Update `Cargo.lock` to `thiserror` 1.0.59, which does not affect the published crate ([#57](https://github.com/github/metrics-exporter-statsd/pull/57)).
 
-* Upgrade metrics-rs dependency to 0.19
+## [0.7.0](https://github.com/github/metrics-exporter-statsd/compare/0.6.0...0.7.0) - 2024-01-12
 
-## [v0.2.0](https://github.com/github/metrics-exporter-statsd/tree/0.2.0) - 2022-06-03
+### Added
 
-* Removed the support for installing global recorder via `StatsdBuilder`, since that can cause metrics to stop emitting when the importing app may
-  link a different version of `metrics` than this library depends on.
-* The calling app must now invoke `metrics::set_boxed_recorder` after building the recorder via `StatsdBuilder`
-* Updated documentation to reflect that. 
+- Add `StatsdBuilder::with_sink` to build a recorder with a custom `cadence` metric sink ([#23](https://github.com/github/metrics-exporter-statsd/pull/23)).
 
-## [v0.1.0](https://github.com/github/metrics-exporter-statsd/tree/0.1.0) - 2022-06-02
+### Changed
 
-* Initial release.
+- **Breaking:** Upgrade `metrics` to 0.22 (from 0.21), a major breaking change in `metrics` that removed `set_boxed_recorder` in favor of `set_global_recorder`; thanks to @ijc ([#44](https://github.com/github/metrics-exporter-statsd/pull/44)).
+- Upgrade `cadence` to 1.0 (from 0.29) ([#45](https://github.com/github/metrics-exporter-statsd/pull/45)).
+
+### Removed
+
+- **Breaking:** Remove `StatsdRecorder::new`, which was public in 0.6.0 and built a recorder from a `StatsdClient` and a histogram type; recorders are now created through `StatsdBuilder` ([#23](https://github.com/github/metrics-exporter-statsd/pull/23)).
+
+### Fixed
+
+- Ignore `metrics` operations that StatsD does not support (descriptions via `describe_*`, `Counter::absolute`, `Gauge::increment`, and `Gauge::decrement`) instead of hitting `unimplemented!` panics, and document the limitation ([#46](https://github.com/github/metrics-exporter-statsd/pull/46)).
+
+## [0.6.0](https://github.com/github/metrics-exporter-statsd/compare/0.5.0...0.6.0) - 2023-08-17
+
+### Other
+
+- Update `Cargo.lock` to `metrics` 0.21.1 ([#29](https://github.com/github/metrics-exporter-statsd/pull/29)), `cadence` 0.29.1 ([#28](https://github.com/github/metrics-exporter-statsd/pull/28)), and `thiserror` 1.0.40 ([#25](https://github.com/github/metrics-exporter-statsd/pull/25)); this release has no source or dependency-requirement changes, and `Cargo.lock` does not affect the published crate.
+
+## [0.5.0](https://github.com/github/metrics-exporter-statsd/compare/0.4.0...0.5.0) - 2023-04-25
+
+### Changed
+
+- Upgrade `metrics` to 0.21 (from 0.20) ([ec447c9](https://github.com/github/metrics-exporter-statsd/commit/ec447c970390601e0f61685fd1c7ec4a38b0f11e)).
+
+### Other
+
+- Point the README documentation link at docs.rs instead of crates.io; thanks to @CleanCut ([#20](https://github.com/github/metrics-exporter-statsd/pull/20)).
+- Update `Cargo.lock` to `thiserror` 1.0.39 (from 1.0.31), which does not affect the published crate ([#21](https://github.com/github/metrics-exporter-statsd/pull/21), [#24](https://github.com/github/metrics-exporter-statsd/pull/24)).
+
+## [0.4.0](https://github.com/github/metrics-exporter-statsd/compare/0.3.0...0.4.0) - 2022-07-26
+
+### Changed
+
+- Upgrade `metrics` to 0.20 (from 0.19), updating the recorder's `describe_*` methods to take `SharedString` descriptions ([#13](https://github.com/github/metrics-exporter-statsd/pull/13)).
+
+### Other
+
+- Fix a broken `cadence` link in the README ([#11](https://github.com/github/metrics-exporter-statsd/pull/11)).
+- Update `Cargo.lock` to `thiserror` 1.0.31, which does not affect the published crate ([#10](https://github.com/github/metrics-exporter-statsd/pull/10)).
+
+## [0.3.0](https://github.com/github/metrics-exporter-statsd/compare/0.2.0...0.3.0) - 2022-06-03
+
+### Changed
+
+- Upgrade `metrics` to 0.19 (from 0.18) ([#8](https://github.com/github/metrics-exporter-statsd/pull/8)).
+
+## [0.2.0](https://github.com/github/metrics-exporter-statsd/compare/0.1.0...0.2.0) - 2022-06-03
+
+### Removed
+
+- **Breaking:** Remove `StatsdBuilder::install`, which installed the global recorder and could cause metrics to stop emitting when an importing application links a different version of `metrics` than this library depends on; applications must now call `metrics::set_boxed_recorder` after building the recorder via `StatsdBuilder`, and the documentation was updated accordingly ([#7](https://github.com/github/metrics-exporter-statsd/pull/7)).
+
+## [0.1.0](https://github.com/github/metrics-exporter-statsd/releases/tag/0.1.0) - 2022-06-02 [YANKED]
+
+### Added
+
+- Initial release of a `metrics-rs` exporter that reports metrics to StatsD, built on the `cadence` crate.
