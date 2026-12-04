@@ -6,6 +6,50 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+## [0.9.1](https://github.com/github/metrics-exporter-statsd/compare/0.9.0...0.9.1) - 2026-12-04
+
+### Fixed
+
+- fix lints
+
+### Other
+
+- Document the metrics 0.25 upgrade
+- Grant pull-requests: read to release-plz release job
+- Align CI and releases with rust-gems
+- Upgrade metrics to 0.25
+- Merge pull request #114 from github/dependabot/cargo/metrics-0.24.6
+- Merge remote-tracking branch 'origin/main' into dependabot/cargo/metrics-0.24.6
+- Merge pull request #111 from github/dependabot/cargo/cadence-1.8.0
+- Update thiserror to fix generated-code Clippy errors
+- Align RustSec workflow with merged Blackbird audit reporting
+- Add RustSec auditing aligned with Blackbird workflows
+- Bump thiserror from 2.0.18 to 2.0.21
+- Bump metrics from 0.24.3 to 0.24.6
+- Bump actions/checkout from 6.1.0 to 7.0.1
+- Pin GitHub Actions to commit SHAs
+- Bump cadence from 1.6.0 to 1.8.0
+- Bump thiserror from 2.0.17 to 2.0.18
+- switch to known-working syntax
+- set dependabot to run at 05:00 UTC on the first Sunday of the month
+- switch dependabot to monthly
+- Bump metrics from 0.24.2 to 0.24.3
+- Bump actions/checkout from 5 to 6
+- Bump thiserror from 2.0.16 to 2.0.17
+- Bump thiserror from 2.0.15 to 2.0.16
+- Bump thiserror from 2.0.14 to 2.0.15
+- remove the unused Histogram struct
+- Bump thiserror from 2.0.12 to 2.0.14
+- Bump actions/checkout from 4 to 5
+- Update README.md
+- Bump cadence from 1.5.0 to 1.6.0
+- Bump metrics from 0.24.1 to 0.24.2
+- Bump crossbeam-channel from 0.5.12 to 0.5.15 in the cargo group
+- Add explict permissions.
+- Bump thiserror from 2.0.6 to 2.0.12
+- Merge pull request #80 from github/dependabot/cargo/metrics-0.24.1
+- Bump thiserror from 1.0.64 to 2.0.6
+
 ### Changed
 
 - Upgrade `metrics` to 0.25 (from 0.24) ([#118](https://github.com/github/metrics-exporter-statsd/pull/118)).
